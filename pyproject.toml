@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pdf2word"
+version = "1.0.0"
+description = "Convert PDF documents to editable Word (.docx) files with layout, table, image, watermark removal, and OCR support."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+    "PyMuPDF>=1.23.0",
+    "python-docx>=1.1.0",
+    "Pillow>=10.0.0",
+]
+
+[project.optional-dependencies]
+pdfplumber = [
+    "pdfplumber>=0.10.0",
+]
+ocr = [
+    "pytesseract>=0.3.10",
+    "rapidocr-onnxruntime>=1.3.0",
+]
+rich = [
+    "rich>=13.0.0",
+]
+dev = [
+    "pytest>=7.4.0",
+]
+packaging = [
+    "pyinstaller>=6.0",
+]
+all = [
+    "pdfplumber>=0.10.0",
+    "pytesseract>=0.3.10",
+    "rapidocr-onnxruntime>=1.3.0",
+    "rich>=13.0.0",
+]
+
+[project.scripts]
+pdf2word = "pdf2word.cli:main"
+pdf2word-gui = "pdf2word.app_entry:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

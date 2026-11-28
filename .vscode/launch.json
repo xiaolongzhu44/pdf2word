@@ -1,0 +1,76 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "PDF2Word: Desktop GUI (桌面版)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pdf2word.app_entry",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}/src"
+      }
+    },
+    {
+      "name": "PDF2Word: Web UI (网页版)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pdf2word.cli",
+      "args": [
+        "web",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8765"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}/src"
+      }
+    },
+    {
+      "name": "PDF2Word: CLI Convert (命令行转换)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pdf2word.cli",
+      "args": [
+        "${input:pdfInputPath}",
+        "--remove-watermarks",
+        "-v"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}/src"
+      }
+    },
+    {
+      "name": "PDF2Word: Pytest (调试测试)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "args": [
+        "-v"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": false,
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}/src"
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "pdfInputPath",
+      "type": "promptString",
+      "description": "Path to input PDF file or folder (输入 PDF 文件或目录路径)",
+      "default": "sample.pdf"
+    }
+  ]
+}
