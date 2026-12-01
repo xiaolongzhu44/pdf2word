@@ -6,6 +6,11 @@
 [![Windows EXE](https://img.shields.io/badge/Package-Windows%20.exe-0078D6.svg)](#vs-code-运行与一键打包-exe)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
+> **Windows 独立版直接下载（免安装 Python）**：
+> - 直接下载 `.exe`：[PDF2Word.exe (v1.0.0, 181.28 MiB)](https://github.com/xiaolongzhu44/pdf2word/releases/download/v1.0.0/PDF2Word.exe)
+> - 发布页：[GitHub Releases (v1.0.0)](https://github.com/xiaolongzhu44/pdf2word/releases/tag/v1.0.0)
+> - SHA256：`38B27A47DB122AE72FA6BDD3150557CDE2CADD0E625059C748B1061480BE07C9`
+
 > 当前版本：**v1.0.0** · 详细变更记录请参阅 [CHANGELOG.md](CHANGELOG.md)。
 
 **pdf2word** 是一个模块化、生产级的 Python **PDF 转 Word (`.pdf` → `.docx`)** 转换套件。它以类型化的中间表示（Intermediate Representation, `DocumentIR`）为核心，提供 **命令行 (CLI)**、**零依赖桌面 GUI (Tkinter)**、**零依赖本地 Web 应用**、**Python API** 以及 **Windows 独立可执行文件 (`PDF2Word.exe`)**，兼顾中英文混排保真度、表格还原、图片提取、智能去水印与扫描件 OCR 识别。
